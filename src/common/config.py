@@ -23,3 +23,4 @@ CHUNK_OVERLAP = 64
 
 TOP_K = 10
 SIMILARITY_METRIC = "cosine"
+CHUNK_UNIT = "words"
