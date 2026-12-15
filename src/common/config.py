@@ -25,3 +25,6 @@ TOP_K = 10
 SIMILARITY_METRIC = "cosine"
 CHUNK_UNIT = "words"
 NORMALIZE_EMBEDDINGS = True
+INGESTION_STATE_MACHINE_NAME = (
+    "cloud-rag-ingestion-workflow"
+)
