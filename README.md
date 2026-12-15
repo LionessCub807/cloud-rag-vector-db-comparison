@@ -1,45 +1,45 @@
-## Document Ingestion
+## Retrieval and Response Generation
 
-The system implements an event-driven document ingestion pipeline using Amazon S3, Amazon EventBridge, AWS Step Functions, AWS Lambda, and Amazon Bedrock.
+The system implements a backend-independent retrieval-augmented generation (RAG) pipeline using Amazon Bedrock and a common vector database interface.
 
-### Dataset Characteristics
+### Retrieval Workflow
+
+User Query → Titan Text Embeddings V2 → Vector Similarity Search → Context Construction → Amazon Nova Micro → Generated Response
+
+The retrieval pipeline supports interchangeable vector database backends while maintaining consistent embedding models, similarity metrics, prompt construction, and response generation settings.
+
+### RAG Configuration
 
 | Parameter | Value |
-|---|---:|
-| Dataset | MultiHop-RAG |
-| Documents | 609 |
-| Generated vectors | 2,586 |
+|---|---|
+| Query embedding model | amazon.titan-embed-text-v2:0 |
+| Generation model | amazon.nova-micro-v1:0 |
 | Embedding dimensions | 1,024 |
-| Chunk size | 512 words |
-| Chunk overlap | 64 words |
-| Total embedding input tokens | 1,556,158 |
-| Raw float32 vector storage | 10.102 MiB |
-| Embedding JSON storage | 64.489 MiB |
+| Similarity metric | Cosine |
+| Default top-k | 5 |
+| Maximum context characters | 30,000 |
+| Maximum generation tokens | 256 |
+| Generation temperature | 0.0 |
+| Available benchmark questions | 2,556 |
 
-### Ingestion Architecture
+### End-to-End Integration Results
 
-Amazon S3 → EventBridge → Step Functions → Document Chunking Lambda → Embedding Generation Lambda → Amazon S3
+The complete RAG pipeline was successfully tested using an inference question from the MultiHop-RAG benchmark and the in-memory reference backend.
 
-The system uses Amazon Titan Text Embeddings V2 to generate normalized, 1,024-dimensional embeddings. Generated embeddings are persisted in S3 and reused across all vector database backends to ensure consistent experimental conditions.
+The generated response correctly identified the expected answer, Sam Bankman-Fried.
 
-### Bulk Ingestion Results
+| Performance Metric | Observed Value |
+|---|---:|
+| Query embedding latency | 327.362 ms |
+| Vector search latency | 134.564 ms |
+| Total retrieval latency | 461.995 ms |
+| Context construction latency | 0.034 ms |
+| Response generation latency | 797.892 ms |
+| End-to-end latency | 1,259.967 ms |
+| Query embedding input tokens | 44 |
+| Generation input tokens | 3,351 |
+| Generation output tokens | 108 |
 
-The event-driven ingestion implementation successfully processed 606 remaining documents in three runs, following the initial ingestion of three development test documents.
+These results establish functional correctness of the RAG pipeline. Formal performance, retrieval accuracy, scalability, and cost comparisons will be conducted during subsequent experimental phases.
 
-| Documents | Successful | Failed | Duration (seconds) |
-|---:|---:|---:|---:|
-| 5 | 5 | 0 | 5.48 |
-| 100 | 100 | 0 | 110.94 |
-| 501 | 501 | 0 | 571.67 |
-
-All 609 documents were successfully processed, and the resulting embedding artifacts passed document ID, chunk count, and embedding dimension validation.
-
-The observed ingestion durations include EventBridge delivery and S3 completion polling delays.
-
-### Vector Database Backends
-
-The following backends will be evaluated using identical corpus embeddings:
-
-- Amazon ElastiCache for Valkey
-- Amazon Aurora PostgreSQL with pgvector
-- Amazon S3 Vectors
+The in-memory reference backend is used for development and exact similarity-search validation rather than as an additional AWS database under evaluation.
