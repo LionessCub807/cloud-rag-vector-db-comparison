@@ -49,3 +49,15 @@ DATASET_STATISTICS_KEY = "results/dataset_statistics.json"
 BENCHMARK_TOP_K_VALUES = [5, 10]
 BENCHMARK_CONCURRENCY_LEVELS = [1, 5, 10, 25, 50, 100]
 BENCHMARK_REPETITIONS = 3
+
+# Vector database configuration
+DEFAULT_VECTOR_BACKEND = "in_memory"
+
+VECTOR_DATABASE_BACKENDS = [
+    "valkey",
+    "pgvector",
+    "s3_vectors"
+]
+
+VECTOR_DATA_TYPE = "float32"
+VECTOR_UPSERT_BATCH_SIZE = 100
