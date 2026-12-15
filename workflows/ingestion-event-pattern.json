@@ -1,0 +1,16 @@
+{
+  "source": ["aws.s3"],
+  "detail-type": ["Object Created"],
+  "detail": {
+    "bucket": {
+      "name": ["cloud-rag-documents"]
+    },
+    "object": {
+      "key": [
+        {
+          "wildcard": "documents/*.json"
+        }
+      ]
+    }
+  }
+}

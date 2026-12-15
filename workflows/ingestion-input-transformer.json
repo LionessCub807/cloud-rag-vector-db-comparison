@@ -1,0 +1,7 @@
+{
+  "InputPathsMap": {
+    "bucket": "$.detail.bucket.name",
+    "key": "$.detail.object.key"
+  },
+  "InputTemplate": "{\"bucket\": <bucket>, \"key\": <key>}"
+}
