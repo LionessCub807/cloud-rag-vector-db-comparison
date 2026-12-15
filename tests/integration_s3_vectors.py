@@ -16,7 +16,9 @@ from src.common.config import (
     EMBEDDING_DIMENSIONS,
     S3_VECTOR_BUCKET,
     S3_VECTOR_INDEX,
-    S3_VECTOR_BATCH_SIZE
+    S3_VECTOR_BATCH_SIZE,
+    S3_VECTOR_REGION,
+    S3_VECTOR_INDEX_MODE
 )
 
 
@@ -35,7 +37,9 @@ def main():
         "vector_index": S3_VECTOR_INDEX,
         "embedding_dimensions": EMBEDDING_DIMENSIONS,
         "distance_metric": "cosine",
-        "batch_size": S3_VECTOR_BATCH_SIZE
+        "batch_size": S3_VECTOR_BATCH_SIZE,
+        "region": S3_VECTOR_REGION,
+        "index_mode": S3_VECTOR_INDEX_MODE
     }
 
     # Load existing corpus embeddings.

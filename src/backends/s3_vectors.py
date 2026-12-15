@@ -14,7 +14,7 @@ from src.common.models import (
 )
 
 from src.common.config import (
-    AWS_REGION,
+    S3_VECTOR_REGION,
     S3_VECTOR_BUCKET,
     S3_VECTOR_INDEX,
     S3_VECTOR_BATCH_SIZE,
@@ -29,19 +29,20 @@ class S3VectorsStore(VectorStore):
         self,
         bucket_name=S3_VECTOR_BUCKET,
         index_name=S3_VECTOR_INDEX,
-        region=AWS_REGION,
+        region=S3_VECTOR_REGION,
         client=None
     ):
 
         self.bucket_name = bucket_name
         self.index_name = index_name
 
-        self.client = client if client is not None else (
-            boto3.client(
+        if client is not None:
+            self.client = client
+        else:
+            self.client = boto3.client(
                 "s3vectors",
                 region_name=region
             )
-        )
 
     @property
     def backend_name(self) -> str:
