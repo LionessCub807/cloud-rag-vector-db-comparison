@@ -28,3 +28,24 @@ NORMALIZE_EMBEDDINGS = True
 INGESTION_STATE_MACHINE_NAME = (
     "cloud-rag-ingestion-workflow"
 )
+
+# Event-driven ingestion configuration
+INGESTION_EVENT_RULE_NAME = "cloud-rag-document-ingestion-rule"
+INGESTION_METHOD = "s3_eventbridge"
+
+BULK_INGESTION_BATCH_SIZE = 5
+INGESTION_POLL_INTERVAL = 5
+INGESTION_BATCH_TIMEOUT = 600
+
+# Dataset configuration
+DATASET_NAME = "MultiHop-RAG"
+DATASET_DOCUMENT_COUNT = 609
+DATASET_VECTOR_COUNT = 2586
+DATASET_TOTAL_INPUT_TOKENS = 1556158
+
+DATASET_STATISTICS_KEY = "results/dataset_statistics.json"
+
+# Benchmark configuration
+BENCHMARK_TOP_K_VALUES = [5, 10]
+BENCHMARK_CONCURRENCY_LEVELS = [1, 5, 10, 25, 50, 100]
+BENCHMARK_REPETITIONS = 3
