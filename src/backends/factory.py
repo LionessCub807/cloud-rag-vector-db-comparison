@@ -15,24 +15,34 @@ SUPPORTED_BACKENDS = (
 
 
 def create_vector_store(
-    backend_name: str
+    backend_name: str,
+    **kwargs
 ) -> VectorStore:
 
-    backend_name = backend_name.lower().strip()
+    backend_name = backend_name.strip().lower()
 
     if backend_name == "in_memory":
-        return InMemoryVectorStore()
+
+        return InMemoryVectorStore(**kwargs)
+
+    if backend_name == "s3_vectors":
+
+        from src.backends.s3_vectors import (
+            S3VectorsStore
+        )
+
+        return S3VectorsStore(**kwargs)
 
     if backend_name in (
         "valkey",
-        "pgvector",
-        "s3_vectors"
+        "pgvector"
     ):
+
         raise NotImplementedError(
-            f"Backend '{backend_name}' will be "
-            "implemented during Backend Configuration"
+            f"Backend '{backend_name}' "
+            "is not implemented yet"
         )
 
     raise ValueError(
-        f"Unsupported backend: {backend_name}"
+        f"Unknown vector backend: {backend_name}"
     )

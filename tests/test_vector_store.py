@@ -137,8 +137,8 @@ def test_unknown_backend():
 
 def test_unimplemented_backend():
 
-    with pytest.raises(NotImplementedError):
+    for backend in ("valkey", "pgvector"):
 
-        create_vector_store(
-            "valkey"
-        )
+        with pytest.raises(NotImplementedError):
+
+            create_vector_store(backend)
