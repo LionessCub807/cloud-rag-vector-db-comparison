@@ -1,45 +1,42 @@
-## Retrieval and Response Generation
+## Monitoring and Observability
 
-The system implements a backend-independent retrieval-augmented generation (RAG) pipeline using Amazon Bedrock and a common vector database interface.
+The system implements application-level performance instrumentation and structured JSON logging to support reproducible performance and cost analysis across vector database backends.
 
-### Retrieval Workflow
+### Collected Metrics
 
-User Query → Titan Text Embeddings V2 → Vector Similarity Search → Context Construction → Amazon Nova Micro → Generated Response
+- Query embedding latency
+- Vector similarity search latency
+- Total retrieval latency
+- Context construction latency
+- Response generation latency
+- End-to-end RAG latency
+- Query embedding token consumption
+- Response generation input and output tokens
+- Retrieved chunk count
+- Vector database backend identification
 
-The retrieval pipeline supports interchangeable vector database backends while maintaining consistent embedding models, similarity metrics, prompt construction, and response generation settings.
+### AWS Monitoring Integration
 
-### RAG Configuration
+The monitoring implementation supports optional Amazon CloudWatch custom metric publishing and structured JSON logging.
 
-| Parameter | Value |
-|---|---|
-| Query embedding model | amazon.titan-embed-text-v2:0 |
-| Generation model | amazon.nova-micro-v1:0 |
-| Embedding dimensions | 1,024 |
-| Similarity metric | Cosine |
-| Default top-k | 5 |
-| Maximum context characters | 30,000 |
-| Maximum generation tokens | 256 |
-| Generation temperature | 0.0 |
-| Available benchmark questions | 2,556 |
+Structured logging was successfully validated using the end-to-end RAG integration results.
 
-### End-to-End Integration Results
+### AWS Organizational Restrictions
 
-The complete RAG pipeline was successfully tested using an inference question from the MultiHop-RAG benchmark and the in-memory reference backend.
+During monitoring validation, the AWS organization's Service Control Policy explicitly denied the `cloudwatch:PutMetricData` operation.
 
-The generated response correctly identified the expected answer, Sam Bankman-Fried.
+Consequently, custom CloudWatch metric publishing remains disabled. The system instead preserves application-level performance measurements in structured JSON reports stored in Amazon S3.
 
-| Performance Metric | Observed Value |
-|---|---:|
-| Query embedding latency | 327.362 ms |
-| Vector search latency | 134.564 ms |
-| Total retrieval latency | 461.995 ms |
-| Context construction latency | 0.034 ms |
-| Response generation latency | 797.892 ms |
-| End-to-end latency | 1,259.967 ms |
-| Query embedding input tokens | 44 |
-| Generation input tokens | 3,351 |
-| Generation output tokens | 108 |
+This restriction affects custom CloudWatch visualization but does not prevent the collection or statistical analysis of the primary research metrics.
 
-These results establish functional correctness of the RAG pipeline. Formal performance, retrieval accuracy, scalability, and cost comparisons will be conducted during subsequent experimental phases.
+Existing AWS service-generated logs and metrics may be used where permitted.
 
-The in-memory reference backend is used for development and exact similarity-search validation rather than as an additional AWS database under evaluation.
+### Experimental Measurement Strategy
+
+Individual query measurements will be retained for subsequent calculation of mean latency, standard deviation, latency percentiles, throughput, retrieval accuracy, and estimated operational costs.
+
+Monitoring API calls are excluded from measured RAG query latency.
+
+Live X-Ray trace validation and RAG application distributed tracing remain outstanding and will be addressed where supported by the AWS environment.
+
+This approach maintains consistent experimental measurements across ElastiCache Valkey, Aurora PostgreSQL with pgvector, and Amazon S3 Vectors while minimizing additional monitoring costs.
