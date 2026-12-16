@@ -6,7 +6,7 @@ import boto3
 from botocore.exceptions import ClientError
 
 from src.common.config import (
-    AWS_REGION,
+    S3_VECTOR_REGION,
     S3_VECTOR_BUCKET,
     S3_VECTOR_INDEX,
     EMBEDDING_DIMENSIONS
@@ -17,8 +17,11 @@ def main():
 
     client = boto3.client(
         "s3vectors",
-        region_name=AWS_REGION
+        region_name=S3_VECTOR_REGION
     )
+
+    print(f"AWS Region: {client.meta.region_name}")
+    print(f"AWS Endpoint: {client.meta.endpoint_url}")
 
     target = {
         "vectorBucketName": S3_VECTOR_BUCKET,
