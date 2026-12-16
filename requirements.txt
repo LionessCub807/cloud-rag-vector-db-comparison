@@ -1,5 +1,6 @@
 boto3
 numpy
 pytest
+valkey
 psycopg[binary]
 pgvector
