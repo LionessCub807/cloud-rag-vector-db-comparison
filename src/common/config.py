@@ -163,3 +163,24 @@ PGVECTOR_HNSW_EF_CONSTRUCTION = 200
 PGVECTOR_HNSW_EF_SEARCH = 100
 
 PGVECTOR_BATCH_SIZE = 100
+
+# Benchmark dataset and evidence mapping
+BENCHMARK_DATASET_KEY = "benchmark/MultiHopRAG.json"
+BENCHMARK_DATASET_REGION = "us-east-2"
+
+BENCHMARK_RANDOM_SEED = 42
+BENCHMARK_QUESTIONS_PER_TYPE = 50
+
+BENCHMARK_QUESTION_TYPES = [
+    "comparison_query",
+    "inference_query",
+    "temporal_query",
+    "null_query"
+]
+
+BENCHMARK_EVIDENCE_MAPPING_KEY = (
+    "results/benchmark_evidence_mapping.json"
+)
+
+BENCHMARK_EVIDENCE_MAPPING_METHOD = "exact_url"
+BENCHMARK_RECALL_LEVEL = "document"
