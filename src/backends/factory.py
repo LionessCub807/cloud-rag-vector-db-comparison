@@ -33,10 +33,15 @@ def create_vector_store(
 
         return S3VectorsStore(**kwargs)
 
-    if backend_name in (
-        "valkey",
-        "pgvector"
-    ):
+    if backend_name == "valkey":
+
+        from src.backends.valkey import (
+            ValkeyVectorStore
+        )
+
+        return ValkeyVectorStore(**kwargs)
+
+    if backend_name == "pgvector":
 
         raise NotImplementedError(
             f"Backend '{backend_name}' "
