@@ -135,6 +135,7 @@ def test_search(store, client, embedding):
     assert args[0] == "FT.SEARCH"
     assert args[1] == VALKEY_INDEX_NAME
     assert "KNN 5" in args[2]
+    assert "SORTBY" not in args
 
 
 def test_empty_search(store, client, embedding):
