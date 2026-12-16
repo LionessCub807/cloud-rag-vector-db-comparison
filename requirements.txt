@@ -4,3 +4,4 @@ pytest
 valkey
 psycopg[binary]
 pgvector
+psutil
