@@ -134,7 +134,8 @@ def test_unknown_backend():
             "unknown"
         )
 
-
+'''
 def test_unimplemented_backend():
     with pytest.raises(NotImplementedError):
         create_vector_store("pgvector")
+'''

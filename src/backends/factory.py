@@ -47,6 +47,12 @@ def create_vector_store(
             f"Backend '{backend_name}' "
             "is not implemented yet"
         )
+    
+    if backend_name == "pgvector":
+
+        from src.backends.pgvector import PgVectorStore
+
+        return PgVectorStore(**kwargs)
 
     raise ValueError(
         f"Unknown vector backend: {backend_name}"
