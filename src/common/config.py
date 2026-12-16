@@ -190,3 +190,8 @@ BENCHMARK_WORKLOAD_KEY = "results/benchmark_workload.json"
 BENCHMARK_EXPECTED_QUESTION_COUNT = 2556
 BENCHMARK_EXPECTED_WORKLOAD_SIZE = 200
 BENCHMARK_SAMPLING_METHOD = "stratified_random"
+
+# Benchmark query embedding cache
+BENCHMARK_QUERY_EMBEDDINGS_KEY = (
+    "results/benchmark_query_embeddings.json"
+)
