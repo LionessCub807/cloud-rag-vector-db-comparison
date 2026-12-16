@@ -96,3 +96,11 @@ S3_VECTOR_MAX_TOP_K = 30
 S3_VECTOR_REGION = "us-east-2"
 
 S3_VECTOR_INDEX_MODE = "ENHANCED"
+
+# Backend deployment status
+BACKEND_DEPLOYMENT_STATUS = {
+    "in_memory": "validated",
+    "s3_vectors": "validated",
+    "valkey": "pending",
+    "pgvector": "pending"
+}
