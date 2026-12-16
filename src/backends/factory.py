@@ -43,14 +43,9 @@ def create_vector_store(
 
     if backend_name == "pgvector":
 
-        raise NotImplementedError(
-            f"Backend '{backend_name}' "
-            "is not implemented yet"
+        from src.backends.pgvector import (
+            PgVectorStore
         )
-    
-    if backend_name == "pgvector":
-
-        from src.backends.pgvector import PgVectorStore
 
         return PgVectorStore(**kwargs)
 
