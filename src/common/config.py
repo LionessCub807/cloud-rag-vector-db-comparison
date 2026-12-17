@@ -195,3 +195,8 @@ BENCHMARK_SAMPLING_METHOD = "stratified_random"
 BENCHMARK_QUERY_EMBEDDINGS_KEY = (
     "results/benchmark_query_embeddings.json"
 )
+
+# Benchmark execution
+BENCHMARK_WARMUP_QUERIES = 5
+BENCHMARK_RAG_QUESTIONS_PER_TYPE = 10
+BENCHMARK_RESULTS_PREFIX = "results/benchmarks/"
